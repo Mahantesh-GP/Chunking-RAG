@@ -1,0 +1,5 @@
+question,ground_truth
+"What is the main problem addressed in the document?","The core problem is how to chunk documents in a way that maximizes retrieval of relevant information while improving accuracy and reducing hallucinations in LLM responses."
+"What are the risks of poor chunking?","Poor chunking can lead to missing context, incorrect answers, and hallucinations because the LLM might not receive the right information at the right time."
+"What does precision mean in the context of chunking?","Precision means retrieving only what is relevant to the user's query."
+"What are the three metrics mentioned for evaluating response quality?","The document mentions Average Response Time, Average Faithfulness, and Average Relevancy."

@@ -1,0 +1,35 @@
+Strategy 1: Context-Aware Chunking
+
+What it does: Instead of splitting documents at fixed character counts, it analyzes semantic boundaries and document structure.
+
+The problem it solves: When you chunk “The CEO announced… [CHUNK BREAK] …a 40% revenue increase”, the context gets lost. Context-aware chunking keeps related content together.
+
+Code example:
+
+from docling.chunking import HybridChunker
+from transformers import AutoTokenizer
+
+class SmartChunker:
+    def __init__(self, max_tokens=512):
+        # Use actual tokenizer, not character counts
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            "sentence-transformers/all-MiniLM-L6-v2"
+        )
+        self.chunker = HybridChunker(
+            tokenizer=self.tokenizer,
+            max_tokens=max_tokens,
+            merge_peers=True  # Combine small adjacent chunks
+        )
+  
+    def chunk_document(self, document):
+        # Analyzes document structure (headings, paragraphs, tables)
+        chunks = list(self.chunker.chunk(dl_doc=document))
+  
+        # Each chunk includes heading context
+        contextualized_chunks = []
+        for chunk in chunks:
+            # Adds hierarchical heading information
+            contextualized_text = self.chunker.contextualize(chunk=chunk)
+            contextualized_chunks.append(contextualized_text)
+  
+        return contextualized_chunks
